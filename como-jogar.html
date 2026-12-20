@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Como jogar - Arena</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:transparent;overflow:hidden;font-family:"Baloo 2","Trebuchet MS",sans-serif;color:#fff}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;transform-origin:center}
+.top{position:absolute;top:250px;left:40px;right:40px;text-align:center}
+.title{display:inline-block;font-size:64px;font-weight:800;line-height:1;padding:14px 40px;border-radius:30px;background:linear-gradient(90deg,#e11d48,#7c3aed);border:5px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.5);text-shadow:0 4px 0 rgba(0,0,0,.35);animation:pulse 1.2s ease-in-out infinite alternate}
+.teams{margin-top:18px;display:flex;gap:20px;justify-content:center}
+.team{flex:1;max-width:460px;border-radius:26px;padding:12px 10px;font-size:46px;font-weight:800;border:5px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.t1{background:#e11d48}.t2{background:#7c3aed}
+.team small{display:block;font-size:30px;opacity:.95}
+.bottom{position:absolute;bottom:330px;left:40px;right:40px}
+.card{display:flex;align-items:center;gap:22px;background:rgba(15,5,25,.85);border:5px solid #ffd23f;border-radius:34px;padding:18px 28px;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:pop .5s cubic-bezier(.2,1.5,.4,1)}
+.card .ic{font-size:110px;line-height:1;flex:none;animation:bounce .8s ease-in-out infinite}
+.card b{display:block;font-size:56px;line-height:1.05;color:#ffd23f}
+.card span{font-size:40px;line-height:1.15}
+.dots{display:flex;gap:12px;justify-content:center;margin-top:14px}
+.dots i{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.4)}
+.dots i.on{background:#ffd23f}
+@keyframes pulse{to{transform:scale(1.05)}}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@keyframes bounce{50%{transform:translateY(-14px) rotate(-6deg)}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="top">
+    <div class="title">🥊 COMO JOGAR 🥊</div>
+    <div class="teams">
+      <div class="team t1">COMENTE 1<small>torcer pro VERMELHO</small></div>
+      <div class="team t2">COMENTE 2<small>torcer pro ROXO</small></div>
+    </div>
+  </div>
+  <div class="bottom">
+    <div id="card"></div>
+    <div class="dots" id="dots"></div>
+  </div>
+</div>
+<script>
+{
+const tips=[
+  ['🌹','Mande uma ROSA','e entre no ringue com a sua foto!'],
+  ['👆','Comente 1 ou 2','e escolha o lutador que vai torcer'],
+  ['🍦','Casquinha de sorvete','cura o seu lutador'],
+  ['🫶','Mãos fazendo coração','dá um SOCO PODEROSO'],
+  ['👑','Quem vence','continua no ringue. Quem vai te derrubar?']
+];
+const stage=document.getElementById('stage'),card=document.getElementById('card'),dots=document.getElementById('dots');
+function fit(){const s=Math.min(innerWidth/1080,innerHeight/1920);stage.style.transform=`translate(-50%,-50%) scale(${s})`}
+addEventListener('resize',fit);fit();
+dots.innerHTML=tips.map(()=>'<i></i>').join('');
+let i=0;
+function show(){
+  const [ic,b,t]=tips[i%tips.length];
+  card.innerHTML='<div class="card"><div class="ic"></div><div><b></b><span></span></div></div>';
+  card.querySelector('.ic').textContent=ic;card.querySelector('b').textContent=b;card.querySelector('span').textContent=t;
+  [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i%tips.length));
+  i++;
+}
+show();setInterval(show,4500);
+}
+</script>
+</body>
+</html>
